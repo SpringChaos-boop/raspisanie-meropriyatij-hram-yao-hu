@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#12100e" />
+<title>Админ-панель · Храм Яо-ху</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312100e'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23a52a2a' stroke-width='2'/%3E%3Cpath d='M20 32 L32 20 L44 32 L32 44 Z' fill='none' stroke='%23c8a04a' stroke-width='2'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{ box-sizing:border-box; }
+
+  :root{
+    --bg:#12100e;
+    --bg-elev:#1b1713;
+    --bg-soft:#231e19;
+    --border:#372f27;
+    --text:#ece4d4;
+    --text-dim:#a89c88;
+    --text-faint:#6f6558;
+    --gold:#c8a04a;
+    --gold-bright:#e3c078;
+    --seal:#a52a2a;
+    --c-border:#cf4a41;
+    --c-hunt:#d9b45e;
+    --c-resource:#5cb08f;
+    --c-mouse:#b487b8;
+    --danger:#c0392b;
+  }
+  [data-theme="light"]{
+    --bg:#f4ecdb;
+    --bg-elev:#fdf8ec;
+    --bg-soft:#ece1c9;
+    --border:#dcccad;
+    --text:#2b2219;
+    --text-dim:#6d604b;
+    --text-faint:#a08f74;
+    --gold:#9c7318;
+    --gold-bright:#7d5a0e;
+    --seal:#a52a2a;
+    --c-border:#a52a2a;
+    --c-hunt:#8a6410;
+    --c-resource:#2f7a5e;
+    --c-mouse:#7a4a7c;
+    --danger:#b03a2e;
+  }
+
+  [data-cat="border"]  { --c: var(--c-border); }
+  [data-cat="hunt"]    { --c: var(--c-hunt); }
+  [data-cat="resource"]{ --c: var(--c-resource); }
+  [data-cat="mouse"]   { --c: var(--c-mouse); }
+
+  html,body{ height:100%; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Noto Serif', Georgia, 'Times New Roman', serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    transition:background-color .3s ease, color .3s ease;
+  }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:34px 24px 64px;
+  }
+
+  /* ---------- header ---------- */
+  .header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding-bottom:20px;
+    border-bottom:1px solid var(--border);
+  }
+  .seal{
+    flex:none;
+    width:52px; height:52px;
+    display:grid; place-items:center;
+    background:var(--seal);
+    color:#fbeed6;
+    font-size:22px;
+    line-height:1;
+    border-radius:2px;
+    transform:rotate(-3deg);
+    box-shadow:inset 0 0 0 2px rgba(255,240,214,.22);
+    user-select:none;
+  }
+  .titles{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .titles h1{
+    margin:0;
+    font-size:23px;
+    font-weight:700;
+    letter-spacing:.01em;
+    line-height:1.15;
+  }
+  .titles p{
+    margin:0;
+    font-size:11px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+  }
+  .header-actions{ margin-left:auto; display:flex; align-items:center; gap:8px; }
+  .icon-btn{
+    width:36px; height:36px;
+    display:grid; place-items:center;
+    border-radius:2px;
+    border:1px solid var(--border);
+    background:var(--bg-soft);
+    color:var(--text-dim);
+    font-size:15px;
+    line-height:1;
+    cursor:pointer;
+    transition:color .15s, border-color .15s;
+  }
+  .icon-btn:hover{ color:var(--gold-bright); border-color:var(--gold); }
+
+  /* ---------- auth screen ---------- */
+  .auth-screen{
+    margin-top:36px;
+    max-width:380px;
+    margin-left:auto;
+    margin-right:auto;
+    padding:28px 28px 26px;
+    background:var(--bg-elev);
+    border:1px solid var(--border);
+    border-radius:2px;
+  }
+  .auth-screen h2{
+    margin:0 0 6px;
+    font-size:19px;
+    font-weight:600;
+  }
+  .auth-screen p{
+    margin:0 0 20px;
+    font-size:13px;
+    color:var(--text-faint);
+    letter-spacing:.02em;
+  }
+  .field{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    margin-bottom:14px;
+  }
+  .field label{
+    font-size:11.5px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+  }
+  .field input{
+    appearance:none;
+    background:var(--bg-soft);
+    border:1px solid var(--border);
+    border-radius:2px;
+    color:var(--text);
+    font:inherit;
+    font-size:14.5px;
+    padding:9px 12px;
+    outline:none;
+    transition:border-color .15s;
+  }
+  .field input:focus{ border-color:var(--gold); }
+  .field input::placeholder{ color:var(--text-faint); opacity:.6; }
+
+  .btn{
+    appearance:none;
+    border:1px solid var(--border);
+    background:var(--bg-soft);
+    color:var(--text);
+    font:inherit;
+    font-size:13.5px;
+    padding:9px 18px;
+    border-radius:2px;
+    cursor:pointer;
+    letter-spacing:.02em;
+    transition:background .15s, border-color .15s, color .15s;
+  }
+  .btn:hover{ border-color:var(--gold); color:var(--gold-bright); }
+  .btn-primary{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:#12100e;
+    font-weight:600;
+  }
+  .btn-primary:hover{
+    background:var(--gold-bright);
+    border-color:var(--gold-bright);
+    color:#12100e;
+  }
+  .btn-danger{ border-color:color-mix(in srgb, var(--danger) 55%, var(--border)); }
+  .btn-danger:hover{ background:color-mix(in srgb, var(--danger) 14%, transparent); color:var(--danger); border-color:var(--danger); }
+  .btn-block{ width:100%; }
+  .btn:disabled{ opacity:.5; cursor:not-allowed; }
+
+  .auth-error{
+    margin-top:12px;
+    font-size:12.5px;
+    color:var(--danger);
+    min-height:1.2em;
+  }
+
+  /* ---------- app screen ---------- */
+  .app-screen{ margin-top:26px; }
+  .app-screen[hidden]{ display:none; }
+
+  .user-bar{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:10px 16px;
+    background:var(--bg-elev);
+    border:1px solid var(--border);
+    border-radius:2px;
+    margin-bottom:22px;
+  }
+  .user-email{
+    font-size:13px;
+    color:var(--text-dim);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .user-badge{
+    font-size:10.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+    border:1px solid color-mix(in srgb, var(--gold) 45%, var(--border));
+    padding:2px 8px;
+    border-radius:1px;
+  }
+  .user-bar .btn{ margin-left:auto; }
+
+  .section-title{
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    margin:0 0 12px;
+  }
+
+  .category-block{
+    margin-bottom:26px;
+  }
+  .category-head{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:8px;
+  }
+  .category-head .dot{
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--c, var(--gold));
+  }
+  .category-head h3{
+    margin:0;
+    font-size:15px;
+    font-weight:600;
+  }
+
+  .slot-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+  }
+  .slot{
+    display:grid;
+    grid-template-columns:64px 1fr auto;
+    align-items:center;
+    column-gap:14px;
+    padding:10px 14px;
+    background:var(--bg-elev);
+    border:1px solid var(--border);
+    border-left:3px solid var(--c, var(--border));
+    border-radius:1px;
+  }
+  .slot-time{
+    font-size:14px;
+    font-weight:600;
+    font-variant-numeric:tabular-nums;
+    color:var(--c, var(--gold));
+  }
+  .slot-body{ min-width:0; }
+  .slot-input{
+    width:100%;
+    appearance:none;
+    background:transparent;
+    border:1px solid transparent;
+    border-radius:1px;
+    color:var(--text);
+    font:inherit;
+    font-size:14px;
+    padding:4px 6px;
+    outline:none;
+    transition:border-color .15s, background .15s;
+  }
+  .slot-input::placeholder{ color:var(--text-faint); opacity:.5; font-style:italic; }
+  .slot-input:hover{ border-color:var(--border); background:var(--bg-soft); }
+  .slot-input:focus{ border-color:var(--gold); background:var(--bg-soft); }
+  .slot-note{
+    display:block;
+    font-size:11.5px;
+    color:var(--text-faint);
+    padding:1px 6px 0;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
+  .slot-save{
+    font-size:12px;
+    padding:5px 12px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .15s;
+  }
+  .slot.dirty .slot-save{ opacity:1; pointer-events:auto; }
+
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:28px;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--bg-elev);
+    border:1px solid var(--gold);
+    color:var(--text);
+    font-size:13.5px;
+    padding:10px 22px;
+    border-radius:2px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s, transform .2s;
+    z-index:100;
+    max-width:90vw;
+    text-align:center;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+  .toast.error{ border-color:var(--danger); color:var(--danger); }
+
+  .loading{
+    padding:36px;
+    text-align:center;
+    color:var(--text-faint);
+    font-size:14px;
+    letter-spacing:.04em;
+  }
+
+  @media (max-width:620px){
+    .wrap{ padding:20px 14px 52px; }
+    .header{ gap:12px; padding-bottom:16px; }
+    .seal{ width:42px; height:42px; font-size:18px; }
+    .titles h1{ font-size:18px; }
+    .titles p{ font-size:9.5px; letter-spacing:.18em; }
+    .auth-screen{ padding:22px 18px 20px; }
+    .slot{
+      grid-template-columns:52px 1fr;
+      grid-template-areas:"time body" "time save";
+      row-gap:4px;
+      column-gap:10px;
+      padding:9px 12px;
+    }
+    .slot-time{ grid-area:time; align-self:center; font-size:13.5px; }
+    .slot-body{ grid-area:body; }
+    .slot-save{ grid-area:save; justify-self:start; }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="header">
+    <div class="seal" aria-hidden="true">管</div>
+    <div class="titles">
+      <h1>Админ-панель</h1>
+      <p>Храм Яо-ху · ответственные</p>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить тему">☀</button>
+    </div>
+  </header>
+
+  <!-- ЭКРАН ВХОДА -->
+  <section class="auth-screen" id="authScreen">
+    <h2>Вход для админов</h2>
+    <p>Только для ответственных за расписание.</p>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" autocomplete="username" placeholder="admin@example.com" required />
+      </div>
+      <div class="field">
+        <label for="loginPassword">Пароль</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required />
+      </div>
+      <button class="btn btn-primary btn-block" id="loginBtn" type="submit">Войти</button>
+      <div class="auth-error" id="authError"></div>
+    </form>
+  </section>
+
+  <!-- ЭКРАН ПАНЕЛИ -->
+  <section class="app-screen" id="appScreen" hidden>
+    <div class="user-bar">
+      <span class="user-badge">Админ</span>
+      <span class="user-email" id="userEmail"></span>
+      <button class="btn" id="logoutBtn" type="button">Выйти</button>
+    </div>
+
+    <h2 class="section-title">Ответственные за мероприятия</h2>
+    <div id="categories"></div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Supabase JS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     НАСТРОЙКИ SUPABASE
+     ============================================================ */
+
+  var SUPABASE_URL      = 'https://ВАШ-ПРОЕКТ.supabase.co';
+  var SUPABASE_ANON_KEY = 'ВАШ-ANON-KEY';
+
+  /* ============================================================
+     КОНСТАНТЫ МЕРОПРИЯТИЙ
+     (должны совпадать с index.html)
+     ============================================================ */
+
+  var CATS = [
+    { key:'border',   name:'Пограничный патруль',
+      times:['08:00','11:00','14:00','18:00','20:00','23:00'] },
+    { key:'hunt',     name:'Охота',
+      times:['10:00','15:00','19:00'] },
+    { key:'resource', name:'Ресурсный патруль',
+      times:['11:55','15:55','16:55'] },
+    { key:'mouse',    name:'Охота на мышей',
+      times:['18:30'], alt:true }
+  ];
+
+  /* ============================================================
+     DOM
+     ============================================================ */
+
+  var $ = function(s){ return document.querySelector(s); };
+  var authScreen  = $('#authScreen');
+  var appScreen   = $('#appScreen');
+  var loginForm   = $('#loginForm');
+  var loginEmail  = $('#loginEmail');
+  var loginPass   = $('#loginPassword');
+  var loginBtn    = $('#loginBtn');
+  var authError   = $('#authError');
+  var userEmailEl = $('#userEmail');
+  var logoutBtn   = $('#logoutBtn');
+  var categoriesEl= $('#categories');
+  var themeBtn    = $('#themeBtn');
+  var toastEl     = $('#toast');
+
+  /* ============================================================
+     ТЕМА
+     ============================================================ */
+
+  function applyTheme(t){
+    document.documentElement.dataset.theme = t;
+    themeBtn.textContent = (t === 'dark') ? '☀' : '☾';
+    themeBtn.setAttribute('aria-label', t === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = (t === 'dark') ? '#12100e' : '#f4ecdb';
+    try { localStorage.setItem('yyh-theme', t); } catch(e){}
+  }
+  function initTheme(){
+    var saved = null;
+    try { saved = localStorage.getItem('yyh-theme'); } catch(e){}
+    if (saved === 'light' || saved === 'dark'){ applyTheme(saved); return; }
+    var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    applyTheme(prefersLight ? 'light' : 'dark');
+  }
+  themeBtn.addEventListener('click', function(){
+    var cur = document.documentElement.dataset.theme;
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  });
+
+  /* ============================================================
+     SUPABASE КЛИЕНТ
+     ============================================================ */
+
+  var supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  /* ============================================================
+     TOAST
+     ============================================================ */
+
+  var toastTimer = null;
+  function toast(msg, isError){
+    toastEl.textContent = msg;
+    toastEl.classList.toggle('error', !!isError);
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toastEl.classList.remove('show');
+    }, 2600);
+  }
+
+  /* ============================================================
+     АВТОРИЗАЦИЯ
+     ============================================================ */
+
+  function showAuth(){
+    authScreen.hidden = false;
+    appScreen.hidden = true;
+    loginPass.value = '';
+    authError.textContent = '';
+  }
+
+  function showApp(user){
+    authScreen.hidden = true;
+    appScreen.hidden = false;
+    userEmailEl.textContent = user && user.email ? user.email : '';
+  }
+
+  loginForm.addEventListener('submit', async function(e){
+    e.preventDefault();
+    authError.textContent = '';
+
+    var email = loginEmail.value.trim();
+    var pass  = loginPass.value;
+
+    if (!email || !pass){
+      authError.textContent = 'Заполните email и пароль.';
+      return;
+    }
+
+    loginBtn.disabled = true;
+    loginBtn.textContent = 'Вход…';
+
+    var res = await supabase.auth.signInWithPassword({ email: email, password: pass });
+
+    loginBtn.disabled = false;
+    loginBtn.textContent = 'Войти';
+
+    if (res.error){
+      authError.textContent = 'Неверный email или пароль.';
+      return;
+    }
+
+    showApp(res.data.user);
+    await loadAll();
+  });
+
+  logoutBtn.addEventListener('click', async function(){
+    await supabase.auth.signOut();
+    showAuth();
+  });
+
+  // Восстановление сессии при загрузке
+  (async function initAuth(){
+    var res = await supabase.auth.getSession();
+    var session = res.data && res.data.session;
+    if (session && session.user){
+      showApp(session.user);
+      await loadAll();
+    } else {
+      showAuth();
+    }
+  })();
+
+  // Реакция на смену сессии (например, истекла)
+  supabase.auth.onAuthStateChange(function(event, session){
+    if (event === 'SIGNED_OUT' || !session){
+      showAuth();
+    }
+  });
+
+  /* ============================================================
+     ЗАГРУЗКА И РЕНДЕР
+     ============================================================ */
+
+  // Плоский список слотов из констант
+  function buildSlots(){
+    var out = [];
+    CATS.forEach(function(cat){
+      cat.times.forEach(function(t){
+        out.push({ key: cat.key, time: t, catName: cat.name });
+      });
+    });
+    return out;
+  }
+
+  var SLOTS = buildSlots();
+
+  // Кэш: { 'border|08:00': { player_name, note }, ... }
+  var cache = {};
+
+  function slotId(key, time){ return key + '|' + time; }
+
+  async function loadAll(){
+    categoriesEl.innerHTML = '<div class="loading">Загрузка…</div>';
+
+    var res = await supabase
+      .from('responsibles')
+      .select('event_key, event_time, player_name, note');
+
+    if (res.error){
+      categoriesEl.innerHTML = '<div class="loading">Не удалось загрузить данные. Проверьте подключение к Supabase.</div>';
+      toast('Ошибка загрузки: ' + res.error.message, true);
+      return;
+    }
+
+    cache = {};
+    (res.data || []).forEach(function(row){
+      cache[slotId(row.event_key, row.event_time)] = {
+        player_name: row.player_name || '',
+        note: row.note || ''
+      };
+    });
+
+    renderAll();
+  }
+
+  function renderAll(){
+    categoriesEl.innerHTML = '';
+
+    CATS.forEach(function(cat){
+      var block = document.createElement('div');
+      block.className = 'category-block';
+      block.dataset.cat = cat.key;
+
+      var head = document.createElement('div');
+      head.className = 'category-head';
+      head.innerHTML = '<span class="dot"></span><h3>' + cat.name + '</h3>';
+      block.appendChild(head);
+
+      var ul = document.createElement('ul');
+      ul.className = 'slot-list';
+
+      cat.times.forEach(function(t){
+        var id = slotId(cat.key, t);
+        var saved = cache[id] || { player_name:'', note:'' };
+
+        var li = document.createElement('li');
+        li.className = 'slot';
+        li.dataset.id = id;
+        li.dataset.key = cat.key;
+        li.dataset.time = t;
+
+        li.innerHTML =
+          '<span class="slot-time">' + t + '</span>' +
+          '<div class="slot-body">' +
+            '<input class="slot-input" type="text" ' +
+              'placeholder="Имя ответственного" ' +
+              'value="' + escapeAttr(saved.player_name) + '" ' +
+              'aria-label="Ответственный за ' + cat.name + ' в ' + t + '" />' +
+            (saved.note
+              ? '<span class="slot-note" title="' + escapeAttr(saved.note) + '">' + escapeHtml(saved.note) + '</span>'
+              : '') +
+          '</div>' +
+          '<button class="btn slot-save" type="button">Сохранить</button>';
+
+        var input = li.querySelector('.slot-input');
+        var saveBtn = li.querySelector('.slot-save');
+
+        input.addEventListener('input', function(){
+          var cur = cache[id] ? (cache[id].player_name || '') : '';
+          if (input.value !== cur) li.classList.add('dirty');
+          else li.classList.remove('dirty');
+        });
+
+        input.addEventListener('keydown', function(e){
+          if (e.key === 'Enter'){ e.preventDefault(); saveSlot(li); }
+        });
+
+        saveBtn.addEventListener('click', function(){ saveSlot(li); });
+
+        ul.appendChild(li);
+      });
+
+      block.appendChild(ul);
+      categoriesEl.appendChild(block);
+    });
+  }
+
+  async function saveSlot(li){
+    var key  = li.dataset.key;
+    var time = li.dataset.time;
+    var id   = li.dataset.id;
+    var name = li.querySelector('.slot-input').value.trim();
+    var saveBtn = li.querySelector('.slot-save');
+
+    if (!name){
+      toast('Имя не может быть пустым.', true);
+      return;
+    }
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = '…';
+
+    var sessionRes = await supabase.auth.getSession();
+    var user = sessionRes.data && sessionRes.data.session
+      ? sessionRes.data.session.user
+      : null;
+
+    var payload = {
+      event_key: key,
+      event_time: time,
+      player_name: name,
+      note: null,
+      updated_at: new Date().toISOString(),
+      updated_by: user ? user.id : null
+    };
+
+    var res = await supabase
+      .from('responsibles')
+      .upsert(payload, { onConflict: 'event_key,event_time' })
+      .select()
+      .single();
+
+    saveBtn.disabled = false;
+    saveBtn.textContent = 'Сохранить';
+
+    if (res.error){
+      toast('Не удалось сохранить: ' + res.error.message, true);
+      return;
+    }
+
+    cache[id] = { player_name: name, note: '' };
+    li.classList.remove('dirty');
+    toast('Сохранено: ' + name + ' · ' + time);
+  }
+
+  /* ============================================================
+     ВСПОМОГАТЕЛЬНОЕ
+     ============================================================ */
+
+  function escapeHtml(s){
+    return String(s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function escapeAttr(s){ return escapeHtml(s); }
+
+  /* ============================================================
+     СТАРТ
+     ============================================================ */
+
+  initTheme();
+
+})();
+</script>
+</body>
+</html>
