@@ -561,10 +561,24 @@
     loginBtn.disabled = false;
     loginBtn.textContent = 'Войти';
 
-    if (res.error){
-      authError.textContent = 'Неверный email или пароль.';
-      return;
-    }
+if (res.error){
+  var msg = res.error.message || String(res.error);
+
+  if (/Invalid login credentials/i.test(msg)){
+    authError.textContent = 'Неверный email или пароль.';
+  } else if (/Email not confirmed/i.test(msg)){
+    authError.textContent = 'Email не подтверждён. Подтвердите пользователя в Supabase или отключите подтверждение почты.';
+  } else if (/Email logins are disabled/i.test(msg)){
+    authError.textContent = 'Вход по email/паролю отключён в настройках проекта.';
+  } else if (/Failed to fetch|NetworkError|Load failed/i.test(msg)){
+    authError.textContent = 'Нет связи с Supabase. Проверьте SUPABASE_URL и anon-ключ.';
+  } else {
+    authError.textContent = msg;
+  }
+
+  console.error('Supabase auth error:', res.error);
+  return;
+}
 
     showApp(res.data.user);
     await loadAll();
