@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#12100e" />
 <title>Админ-панель · Храм Яо-ху</title>
 <meta name="robots" content="noindex, nofollow" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312100e'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23a52a2a' stroke-width='2'/%3E%3Cpath d='M20 32 L32 20 L44 32 L32 44 Z' fill='none' stroke='%23c8a04a' stroke-width='2'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23a52a2a'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23c8a04a' stroke-width='2'/%3E%3Cpath d='M22 32 L32 22 L42 32 L32 42 Z' fill='none' stroke='%23fbeed6' stroke-width='2'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -67,25 +67,26 @@
   }
 
   .wrap{
-    max-width:920px;
+    max-width:960px;
     margin:0 auto;
-    padding:34px 24px 64px;
+    padding:28px 24px 56px;
   }
 
   /* ---------- header ---------- */
   .header{
     display:flex;
     align-items:center;
-    gap:18px;
-    padding-bottom:20px;
+    gap:16px;
+    padding-bottom:16px;
     border-bottom:1px solid var(--border);
   }
   .seal{
     flex:none;
-    width:52px; height:52px;
+    width:48px; height:48px;
     display:grid; place-items:center;
     background:var(--seal);
     color:#fbeed6;
+    font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
     font-size:22px;
     line-height:1;
     border-radius:2px;
@@ -96,27 +97,27 @@
   .titles{ display:flex; flex-direction:column; gap:2px; min-width:0; }
   .titles h1{
     margin:0;
-    font-size:23px;
+    font-size:21px;
     font-weight:700;
     letter-spacing:.01em;
     line-height:1.15;
   }
   .titles p{
     margin:0;
-    font-size:11px;
+    font-size:10.5px;
     letter-spacing:.22em;
     text-transform:uppercase;
     color:var(--text-faint);
   }
   .header-actions{ margin-left:auto; display:flex; align-items:center; gap:8px; }
   .icon-btn{
-    width:36px; height:36px;
+    width:34px; height:34px;
     display:grid; place-items:center;
     border-radius:2px;
     border:1px solid var(--border);
     background:var(--bg-soft);
     color:var(--text-dim);
-    font-size:15px;
+    font-size:14px;
     line-height:1;
     cursor:pointer;
     transition:color .15s, border-color .15s;
@@ -125,34 +126,34 @@
 
   /* ---------- auth screen ---------- */
   .auth-screen{
-    margin-top:36px;
-    max-width:380px;
+    margin-top:32px;
+    max-width:360px;
     margin-left:auto;
     margin-right:auto;
-    padding:28px 28px 26px;
+    padding:24px 24px 22px;
     background:var(--bg-elev);
     border:1px solid var(--border);
     border-radius:2px;
   }
   .auth-screen h2{
-    margin:0 0 6px;
-    font-size:19px;
+    margin:0 0 4px;
+    font-size:18px;
     font-weight:600;
   }
   .auth-screen p{
-    margin:0 0 20px;
-    font-size:13px;
+    margin:0 0 18px;
+    font-size:12.5px;
     color:var(--text-faint);
     letter-spacing:.02em;
   }
   .field{
     display:flex;
     flex-direction:column;
-    gap:5px;
-    margin-bottom:14px;
+    gap:4px;
+    margin-bottom:12px;
   }
   .field label{
-    font-size:11.5px;
+    font-size:11px;
     letter-spacing:.12em;
     text-transform:uppercase;
     color:var(--text-faint);
@@ -164,8 +165,8 @@
     border-radius:2px;
     color:var(--text);
     font:inherit;
-    font-size:14.5px;
-    padding:9px 12px;
+    font-size:14px;
+    padding:8px 11px;
     outline:none;
     transition:border-color .15s;
   }
@@ -178,8 +179,8 @@
     background:var(--bg-soft);
     color:var(--text);
     font:inherit;
-    font-size:13.5px;
-    padding:9px 18px;
+    font-size:13px;
+    padding:8px 16px;
     border-radius:2px;
     cursor:pointer;
     letter-spacing:.02em;
@@ -192,155 +193,213 @@
     color:#12100e;
     font-weight:600;
   }
-  .btn-primary:hover{
-    background:var(--gold-bright);
-    border-color:var(--gold-bright);
-    color:#12100e;
-  }
-  .btn-danger{ border-color:color-mix(in srgb, var(--danger) 55%, var(--border)); }
-  .btn-danger:hover{ background:color-mix(in srgb, var(--danger) 14%, transparent); color:var(--danger); border-color:var(--danger); }
+  .btn-primary:hover{ background:var(--gold-bright); border-color:var(--gold-bright); color:#12100e; }
   .btn-block{ width:100%; }
   .btn:disabled{ opacity:.5; cursor:not-allowed; }
 
   .auth-error{
-    margin-top:12px;
+    margin-top:10px;
     font-size:12.5px;
     color:var(--danger);
     min-height:1.2em;
   }
 
   /* ---------- app screen ---------- */
-  .app-screen{ margin-top:26px; }
+  .app-screen{ margin-top:20px; }
   .app-screen[hidden]{ display:none; }
 
   .user-bar{
     display:flex;
     align-items:center;
     gap:12px;
-    padding:10px 16px;
+    padding:8px 14px;
     background:var(--bg-elev);
     border:1px solid var(--border);
     border-radius:2px;
-    margin-bottom:22px;
+    margin-bottom:14px;
   }
   .user-email{
-    font-size:13px;
+    font-size:12.5px;
     color:var(--text-dim);
     overflow:hidden;
     text-overflow:ellipsis;
     white-space:nowrap;
   }
   .user-badge{
-    font-size:10.5px;
+    font-size:10px;
     letter-spacing:.16em;
     text-transform:uppercase;
     color:var(--gold-bright);
     border:1px solid color-mix(in srgb, var(--gold) 45%, var(--border));
-    padding:2px 8px;
+    padding:1px 7px;
     border-radius:1px;
   }
-  .user-bar .btn{ margin-left:auto; }
+  .user-bar .btn{ margin-left:auto; font-size:12px; padding:5px 12px; }
 
-  .section-title{
-    font-size:11px;
-    font-weight:600;
-    letter-spacing:.2em;
-    text-transform:uppercase;
+  .hint{
+    font-size:12px;
     color:var(--text-faint);
-    margin:0 0 12px;
+    padding:8px 12px;
+    background:var(--bg-soft);
+    border-left:2px solid var(--gold);
+    border-radius:1px;
+    margin-bottom:14px;
+    line-height:1.5;
+  }
+  .hint kbd{
+    display:inline-block;
+    padding:0 4px;
+    border:1px solid var(--border);
+    border-radius:1px;
+    background:var(--bg-elev);
+    font-family:inherit;
+    font-size:11px;
+    color:var(--text-dim);
   }
 
-  .category-block{
-    margin-bottom:26px;
+  /* ---------- accordion ---------- */
+  .cat-item{
+    border:1px solid var(--border);
+    border-radius:2px;
+    margin-bottom:8px;
+    overflow:hidden;
+    background:var(--bg-elev);
   }
-  .category-head{
+  .cat-head{
     display:flex;
     align-items:center;
-    gap:8px;
-    margin-bottom:8px;
+    gap:10px;
+    padding:11px 16px;
+    cursor:pointer;
+    user-select:none;
+    border-left:3px solid var(--c, var(--border));
+    transition:background .15s;
   }
-  .category-head .dot{
+  .cat-head:hover{ background:var(--bg-soft); }
+  .cat-head .dot{
     width:8px; height:8px;
     border-radius:50%;
     background:var(--c, var(--gold));
+    flex:none;
   }
-  .category-head h3{
-    margin:0;
-    font-size:15px;
+  .cat-title{
+    font-size:14.5px;
     font-weight:600;
+    letter-spacing:.01em;
   }
-
-  .slot-list{
-    list-style:none;
-    margin:0;
-    padding:0;
-    display:flex;
-    flex-direction:column;
-    gap:5px;
-  }
-  .slot{
-    display:grid;
-    grid-template-columns:64px 1fr auto;
-    align-items:center;
-    column-gap:14px;
-    padding:10px 14px;
-    background:var(--bg-elev);
-    border:1px solid var(--border);
-    border-left:3px solid var(--c, var(--border));
-    border-radius:1px;
-  }
-  .slot-time{
-    font-size:14px;
-    font-weight:600;
+  .cat-count{
+    font-size:11px;
+    color:var(--text-faint);
+    letter-spacing:.05em;
     font-variant-numeric:tabular-nums;
-    color:var(--c, var(--gold));
   }
-  .slot-body{ min-width:0; }
+  .cat-arrow{
+    margin-left:auto;
+    font-size:10px;
+    color:var(--text-faint);
+    transition:transform .2s;
+    display:inline-block;
+  }
+  .cat-item.open .cat-arrow{ transform:rotate(90deg); }
+
+  .cat-body{ display:none; }
+  .cat-item.open .cat-body{ display:block; }
+
+  /* ---------- slots table ---------- */
+  .table-wrap{
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    border-top:1px solid var(--border);
+  }
+  .slots-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:12.5px;
+    min-width:660px;
+  }
+  .slots-table thead th{
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--text-faint);
+    font-weight:600;
+    padding:6px 3px;
+    text-align:center;
+    border-bottom:1px solid var(--border);
+    background:var(--bg-soft);
+  }
+  .slots-table thead th:first-child{
+    text-align:left;
+    padding-left:14px;
+    width:56px;
+  }
+  .slots-table thead th:last-child{
+    width:36px;
+    padding:0;
+  }
+  .slots-table td{
+    padding:2px 2px;
+    border-bottom:1px solid var(--border);
+    vertical-align:middle;
+  }
+  .slots-table tbody tr:last-child td{ border-bottom:none; }
+  .slots-table tbody tr:hover td{ background:color-mix(in srgb, var(--bg-soft) 55%, transparent); }
+  .slots-table td.slot-time{
+    font-variant-numeric:tabular-nums;
+    font-weight:600;
+    color:var(--c, var(--gold));
+    padding-left:14px;
+    font-size:12.5px;
+  }
+  .slots-table td.slot-cell{ padding:2px; }
+  .slots-table td.slot-all{ text-align:center; padding:0; }
+
   .slot-input{
     width:100%;
+    min-width:0;
     appearance:none;
     background:transparent;
     border:1px solid transparent;
     border-radius:1px;
     color:var(--text);
     font:inherit;
-    font-size:14px;
-    padding:4px 6px;
+    font-size:12.5px;
+    padding:5px 6px;
     outline:none;
+    text-overflow:ellipsis;
     transition:border-color .15s, background .15s;
   }
-  .slot-input::placeholder{ color:var(--text-faint); opacity:.5; font-style:italic; }
+  .slot-input::placeholder{ color:var(--text-faint); opacity:.4; font-style:italic; }
   .slot-input:hover{ border-color:var(--border); background:var(--bg-soft); }
   .slot-input:focus{ border-color:var(--gold); background:var(--bg-soft); }
-  .slot-note{
-    display:block;
-    font-size:11.5px;
+  .slot-input.filled{ background:color-mix(in srgb, var(--c, var(--gold)) 8%, transparent); }
+  .slot-input.saving{ opacity:.5; }
+
+  .all-btn{
+    appearance:none;
+    border:0;
+    background:transparent;
     color:var(--text-faint);
-    padding:1px 6px 0;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
+    font-size:14px;
+    line-height:1;
+    padding:4px 6px;
+    cursor:pointer;
+    border-radius:1px;
+    transition:color .15s, background .15s;
   }
+  .all-btn:hover{ color:var(--gold-bright); background:var(--bg-soft); }
 
-  .slot-save{
-    font-size:12px;
-    padding:5px 12px;
-    opacity:0;
-    pointer-events:none;
-    transition:opacity .15s;
-  }
-  .slot.dirty .slot-save{ opacity:1; pointer-events:auto; }
-
+  /* ---------- toast ---------- */
   .toast{
     position:fixed;
     left:50%;
-    bottom:28px;
+    bottom:24px;
     transform:translateX(-50%) translateY(20px);
     background:var(--bg-elev);
     border:1px solid var(--gold);
     color:var(--text);
-    font-size:13.5px;
-    padding:10px 22px;
+    font-size:13px;
+    padding:8px 20px;
     border-radius:2px;
     opacity:0;
     pointer-events:none;
@@ -353,30 +412,25 @@
   .toast.error{ border-color:var(--danger); color:var(--danger); }
 
   .loading{
-    padding:36px;
+    padding:28px;
     text-align:center;
     color:var(--text-faint);
-    font-size:14px;
+    font-size:13px;
     letter-spacing:.04em;
   }
 
+  /* ---------- mobile ---------- */
   @media (max-width:620px){
-    .wrap{ padding:20px 14px 52px; }
-    .header{ gap:12px; padding-bottom:16px; }
-    .seal{ width:42px; height:42px; font-size:18px; }
-    .titles h1{ font-size:18px; }
-    .titles p{ font-size:9.5px; letter-spacing:.18em; }
-    .auth-screen{ padding:22px 18px 20px; }
-    .slot{
-      grid-template-columns:52px 1fr;
-      grid-template-areas:"time body" "time save";
-      row-gap:4px;
-      column-gap:10px;
-      padding:9px 12px;
-    }
-    .slot-time{ grid-area:time; align-self:center; font-size:13.5px; }
-    .slot-body{ grid-area:body; }
-    .slot-save{ grid-area:save; justify-self:start; }
+    .wrap{ padding:18px 12px 48px; }
+    .header{ gap:10px; padding-bottom:12px; }
+    .seal{ width:40px; height:40px; font-size:18px; }
+    .titles h1{ font-size:17px; }
+    .titles p{ font-size:9px; letter-spacing:.18em; }
+    .auth-screen{ padding:20px 16px 18px; }
+    .cat-head{ padding:10px 12px; gap:8px; }
+    .cat-title{ font-size:13.5px; }
+    .cat-count{ font-size:10.5px; }
+    .hint{ font-size:11.5px; }
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -424,7 +478,12 @@
       <button class="btn" id="logoutBtn" type="button">Выйти</button>
     </div>
 
-    <h2 class="section-title">Ответственные за мероприятия</h2>
+    <div class="hint">
+      Впишите имя ответственного в нужную ячейку (время × день недели).
+      <kbd>Enter</kbd> — сохранить, <kbd>Esc</kbd> — отменить.
+      Пустое поле — нет ответственного.
+    </div>
+
     <div id="categories"></div>
   </section>
 
@@ -432,7 +491,6 @@
 
 <div class="toast" id="toast"></div>
 
-<!-- Supabase JS SDK -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
@@ -442,13 +500,25 @@
      НАСТРОЙКИ SUPABASE
      ============================================================ */
 
-  var SUPABASE_URL      = 'https://sstylqfgdjbuqiuqwvhl.supabase.co';
-  var SUPABASE_ANON_KEY = 'sb_publishable_aJUoBmWhxdo-JfQPxJZg6w_f8OB10b7';
+  var SUPABASE_URL      = 'https://ВАШ-ПРОЕКТ.supabase.co';
+  var SUPABASE_ANON_KEY = 'ВАШ-ANON-KEY';
+
+  SUPABASE_URL      = SUPABASE_URL.replace(/[^\x00-\x7F]/g, '').trim();
+  SUPABASE_ANON_KEY = SUPABASE_ANON_KEY.replace(/[^\x00-\x7F]/g, '').trim();
 
   /* ============================================================
      КОНСТАНТЫ МЕРОПРИЯТИЙ
-     (должны совпадать с index.html)
      ============================================================ */
+
+  var DAYS = [
+    { n: 1, short: 'Пн', full: 'понедельник' },
+    { n: 2, short: 'Вт', full: 'вторник' },
+    { n: 3, short: 'Ср', full: 'среда' },
+    { n: 4, short: 'Чт', full: 'четверг' },
+    { n: 5, short: 'Пт', full: 'пятница' },
+    { n: 6, short: 'Сб', full: 'суббота' },
+    { n: 7, short: 'Вс', full: 'воскресенье' }
+  ];
 
   var CATS = [
     { key:'border',   name:'Пограничный патруль',
@@ -458,7 +528,7 @@
     { key:'resource', name:'Ресурсный патруль',
       times:['11:55','15:55','16:55'] },
     { key:'mouse',    name:'Охота на мышей',
-      times:['18:30'], alt:true }
+      times:['18:30'] }
   ];
 
   /* ============================================================
@@ -499,15 +569,15 @@
     applyTheme(prefersLight ? 'light' : 'dark');
   }
   themeBtn.addEventListener('click', function(){
-    var cur = document.documentElement.dataset.theme;
-    applyTheme(cur === 'dark' ? 'light' : 'dark');
+    applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
   });
 
   /* ============================================================
-     SUPABASE КЛИЕНТ
+     SUPABASE
      ============================================================ */
 
   var supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  window.__sb = supabase; // для отладки из консоли
 
   /* ============================================================
      TOAST
@@ -519,9 +589,7 @@
     toastEl.classList.toggle('error', !!isError);
     toastEl.classList.add('show');
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){
-      toastEl.classList.remove('show');
-    }, 2600);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
   }
 
   /* ============================================================
@@ -544,7 +612,6 @@
   loginForm.addEventListener('submit', async function(e){
     e.preventDefault();
     authError.textContent = '';
-
     var email = loginEmail.value.trim();
     var pass  = loginPass.value;
 
@@ -561,24 +628,20 @@
     loginBtn.disabled = false;
     loginBtn.textContent = 'Войти';
 
-if (res.error){
-  var msg = res.error.message || String(res.error);
-
-  if (/Invalid login credentials/i.test(msg)){
-    authError.textContent = 'Неверный email или пароль.';
-  } else if (/Email not confirmed/i.test(msg)){
-    authError.textContent = 'Email не подтверждён. Подтвердите пользователя в Supabase или отключите подтверждение почты.';
-  } else if (/Email logins are disabled/i.test(msg)){
-    authError.textContent = 'Вход по email/паролю отключён в настройках проекта.';
-  } else if (/Failed to fetch|NetworkError|Load failed/i.test(msg)){
-    authError.textContent = 'Нет связи с Supabase. Проверьте SUPABASE_URL и anon-ключ.';
-  } else {
-    authError.textContent = msg;
-  }
-
-  console.error('Supabase auth error:', res.error);
-  return;
-}
+    if (res.error){
+      var msg = res.error.message || String(res.error);
+      if (/Invalid login credentials/i.test(msg)){
+        authError.textContent = 'Неверный email или пароль.';
+      } else if (/Email not confirmed/i.test(msg)){
+        authError.textContent = 'Email не подтверждён. Подтвердите пользователя в Supabase.';
+      } else if (/Failed to fetch|NetworkError|Load failed/i.test(msg)){
+        authError.textContent = 'Нет связи с Supabase. Проверьте URL и ключ.';
+      } else {
+        authError.textContent = msg;
+      }
+      console.error('Supabase auth error:', res.error);
+      return;
+    }
 
     showApp(res.data.user);
     await loadAll();
@@ -589,7 +652,6 @@ if (res.error){
     showAuth();
   });
 
-  // Восстановление сессии при загрузке
   (async function initAuth(){
     var res = await supabase.auth.getSession();
     var session = res.data && res.data.session;
@@ -601,179 +663,324 @@ if (res.error){
     }
   })();
 
-  // Реакция на смену сессии (например, истекла)
   supabase.auth.onAuthStateChange(function(event, session){
-    if (event === 'SIGNED_OUT' || !session){
-      showAuth();
-    }
+    if (event === 'SIGNED_OUT' || !session) showAuth();
   });
 
   /* ============================================================
-     ЗАГРУЗКА И РЕНДЕР
+     ДАННЫЕ
      ============================================================ */
 
-  // Плоский список слотов из констант
-  function buildSlots(){
-    var out = [];
-    CATS.forEach(function(cat){
-      cat.times.forEach(function(t){
-        out.push({ key: cat.key, time: t, catName: cat.name });
-      });
-    });
-    return out;
-  }
-
-  var SLOTS = buildSlots();
-
-  // Кэш: { 'border|08:00': { player_name, note }, ... }
+  // Кэш: 'border|08:00|1' → 'Иван'
   var cache = {};
 
-  function slotId(key, time){ return key + '|' + time; }
+  function slotKey(key, time, day){ return key + '|' + time + '|' + day; }
 
   async function loadAll(){
     categoriesEl.innerHTML = '<div class="loading">Загрузка…</div>';
 
     var res = await supabase
       .from('responsibles')
-      .select('event_key, event_time, player_name, note');
+      .select('event_key, event_time, day_of_week, player_name');
 
     if (res.error){
-      categoriesEl.innerHTML = '<div class="loading">Не удалось загрузить данные. Проверьте подключение к Supabase.</div>';
+      categoriesEl.innerHTML = '<div class="loading">Не удалось загрузить данные. Проверьте подключение.</div>';
       toast('Ошибка загрузки: ' + res.error.message, true);
       return;
     }
 
     cache = {};
     (res.data || []).forEach(function(row){
-      cache[slotId(row.event_key, row.event_time)] = {
-        player_name: row.player_name || '',
-        note: row.note || ''
-      };
+      if (row.player_name){
+        cache[slotKey(row.event_key, row.event_time, row.day_of_week)] = row.player_name;
+      }
     });
 
-    renderAll();
+    buildCategories();
   }
 
-  function renderAll(){
+  /* ============================================================
+     ПОСТРОЕНИЕ АККОРДЕОНА
+     ============================================================ */
+
+  function buildCategories(){
     categoriesEl.innerHTML = '';
 
     CATS.forEach(function(cat){
-      var block = document.createElement('div');
-      block.className = 'category-block';
-      block.dataset.cat = cat.key;
+      var totalSlots = cat.times.length * 7;
+      var filled = countFilled(cat);
 
+      var item = document.createElement('div');
+      item.className = 'cat-item';
+      item.dataset.cat = cat.key;
+
+      // Шапка-кнопка
       var head = document.createElement('div');
-      head.className = 'category-head';
-      head.innerHTML = '<span class="dot"></span><h3>' + cat.name + '</h3>';
-      block.appendChild(head);
+      head.className = 'cat-head';
+      head.setAttribute('role', 'button');
+      head.setAttribute('tabindex', '0');
+      head.innerHTML =
+        '<span class="dot"></span>' +
+        '<span class="cat-title">' + cat.name + '</span>' +
+        '<span class="cat-count" data-count>' + filled + ' / ' + totalSlots + '</span>' +
+        '<span class="cat-arrow">▶</span>';
 
-      var ul = document.createElement('ul');
-      ul.className = 'slot-list';
-
-      cat.times.forEach(function(t){
-        var id = slotId(cat.key, t);
-        var saved = cache[id] || { player_name:'', note:'' };
-
-        var li = document.createElement('li');
-        li.className = 'slot';
-        li.dataset.id = id;
-        li.dataset.key = cat.key;
-        li.dataset.time = t;
-
-        li.innerHTML =
-          '<span class="slot-time">' + t + '</span>' +
-          '<div class="slot-body">' +
-            '<input class="slot-input" type="text" ' +
-              'placeholder="Имя ответственного" ' +
-              'value="' + escapeAttr(saved.player_name) + '" ' +
-              'aria-label="Ответственный за ' + cat.name + ' в ' + t + '" />' +
-            (saved.note
-              ? '<span class="slot-note" title="' + escapeAttr(saved.note) + '">' + escapeHtml(saved.note) + '</span>'
-              : '') +
-          '</div>' +
-          '<button class="btn slot-save" type="button">Сохранить</button>';
-
-        var input = li.querySelector('.slot-input');
-        var saveBtn = li.querySelector('.slot-save');
-
-        input.addEventListener('input', function(){
-          var cur = cache[id] ? (cache[id].player_name || '') : '';
-          if (input.value !== cur) li.classList.add('dirty');
-          else li.classList.remove('dirty');
-        });
-
-        input.addEventListener('keydown', function(e){
-          if (e.key === 'Enter'){ e.preventDefault(); saveSlot(li); }
-        });
-
-        saveBtn.addEventListener('click', function(){ saveSlot(li); });
-
-        ul.appendChild(li);
+      head.addEventListener('click', function(){
+        item.classList.toggle('open');
+      });
+      head.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          item.classList.toggle('open');
+        }
       });
 
-      block.appendChild(ul);
-      categoriesEl.appendChild(block);
+      // Тело с таблицей
+      var body = document.createElement('div');
+      body.className = 'cat-body';
+
+      var wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+
+      var table = document.createElement('table');
+      table.className = 'slots-table';
+
+      // Шапка таблицы
+      var thead = document.createElement('thead');
+      var trHead = document.createElement('tr');
+      trHead.innerHTML = '<th>Время</th>';
+      DAYS.forEach(function(d){
+        trHead.innerHTML += '<th>' + d.short + '</th>';
+      });
+      trHead.innerHTML += '<th></th>';
+      thead.appendChild(trHead);
+      table.appendChild(thead);
+
+      // Строки
+      var tbody = document.createElement('tbody');
+      cat.times.forEach(function(time){
+        var tr = document.createElement('tr');
+        tr.dataset.time = time;
+
+        var tdTime = document.createElement('td');
+        tdTime.className = 'slot-time';
+        tdTime.textContent = time;
+        tr.appendChild(tdTime);
+
+        DAYS.forEach(function(day){
+          var td = document.createElement('td');
+          td.className = 'slot-cell';
+          var input = document.createElement('input');
+          input.type = 'text';
+          input.className = 'slot-input';
+          input.placeholder = '—';
+          input.dataset.key = cat.key;
+          input.dataset.time = time;
+          input.dataset.day = day.n;
+          input.setAttribute('aria-label',
+            cat.name + ', ' + time + ', ' + day.full);
+          input.value = cache[slotKey(cat.key, time, day.n)] || '';
+          if (input.value) input.classList.add('filled');
+
+          input.addEventListener('keydown', function(e){
+            if (e.key === 'Enter'){
+              e.preventDefault();
+              input.blur();
+            } else if (e.key === 'Escape'){
+              input.value = cache[slotKey(cat.key, time, day.n)] || '';
+              input.blur();
+            }
+          });
+          input.addEventListener('blur', function(){
+            onBlur(input);
+          });
+
+          td.appendChild(input);
+          tr.appendChild(td);
+        });
+
+        // Кнопка «на всю неделю»
+        var tdAll = document.createElement('td');
+        tdAll.className = 'slot-all';
+        var allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'all-btn';
+        allBtn.title = 'Скопировать значение первого непустого дня на все дни';
+        allBtn.setAttribute('aria-label', 'Скопировать на всю неделю: ' + cat.name + ' ' + time);
+        allBtn.textContent = '⇉';
+        allBtn.addEventListener('click', function(){
+          applyToAll(cat.key, time, item);
+        });
+        tdAll.appendChild(allBtn);
+        tr.appendChild(tdAll);
+
+        tbody.appendChild(tr);
+      });
+
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      body.appendChild(wrap);
+
+      item.appendChild(head);
+      item.appendChild(body);
+      categoriesEl.appendChild(item);
+    });
+
+    // Открываем первую категорию для удобства
+    var first = categoriesEl.querySelector('.cat-item');
+    if (first) first.classList.add('open');
+  }
+
+  function countFilled(cat){
+    var n = 0;
+    cat.times.forEach(function(time){
+      DAYS.forEach(function(day){
+        if (cache[slotKey(cat.key, time, day.n)]) n++;
+      });
+    });
+    return n;
+  }
+
+  function updateCount(catKey){
+    var cat = CATS.find(function(c){ return c.key === catKey; });
+    if (!cat) return;
+    var item = categoriesEl.querySelector('.cat-item[data-cat="' + catKey + '"]');
+    if (!item) return;
+    var countEl = item.querySelector('[data-count]');
+    if (!countEl) return;
+    countEl.textContent = countFilled(cat) + ' / ' + (cat.times.length * 7);
+  }
+
+  /* ============================================================
+     СОХРАНЕНИЕ
+     ============================================================ */
+
+  function onBlur(input){
+    var key  = input.dataset.key;
+    var time = input.dataset.time;
+    var day  = Number(input.dataset.day);
+    var val  = input.value.trim();
+    var id   = slotKey(key, time, day);
+    var prev = cache[id] || '';
+
+    if (val === prev) return; // ничего не изменилось
+
+    input.classList.add('saving');
+    input.disabled = true;
+
+    saveSlot(key, time, day, val).then(function(ok){
+      input.classList.remove('saving');
+      input.disabled = false;
+      if (ok){
+        if (val){ cache[id] = val; } else { delete cache[id]; }
+        input.classList.toggle('filled', !!val);
+        updateCount(key);
+      } else {
+        input.value = prev;
+      }
     });
   }
 
-  async function saveSlot(li){
-    var key  = li.dataset.key;
-    var time = li.dataset.time;
-    var id   = li.dataset.id;
-    var name = li.querySelector('.slot-input').value.trim();
-    var saveBtn = li.querySelector('.slot-save');
-
-    if (!name){
-      toast('Имя не может быть пустым.', true);
-      return;
+  async function saveSlot(key, time, day, value){
+    if (!value){
+      // удалить
+      var del = await supabase.from('responsibles').delete()
+        .eq('event_key', key).eq('event_time', time).eq('day_of_week', day);
+      if (del.error){
+        toast('Не удалось удалить: ' + del.error.message, true);
+        return false;
+      }
+      toast('Очищено: ' + time + ' · ' + dayShort(day));
+      return true;
     }
 
-    saveBtn.disabled = true;
-    saveBtn.textContent = '…';
-
     var sessionRes = await supabase.auth.getSession();
-    var user = sessionRes.data && sessionRes.data.session
-      ? sessionRes.data.session.user
-      : null;
+    var user = sessionRes.data && sessionRes.data.session ? sessionRes.data.session.user : null;
 
-    var payload = {
+    var res = await supabase.from('responsibles').upsert({
       event_key: key,
       event_time: time,
-      player_name: name,
-      note: null,
+      day_of_week: day,
+      player_name: value,
       updated_at: new Date().toISOString(),
       updated_by: user ? user.id : null
-    };
-
-    var res = await supabase
-      .from('responsibles')
-      .upsert(payload, { onConflict: 'event_key,event_time' })
-      .select()
-      .single();
-
-    saveBtn.disabled = false;
-    saveBtn.textContent = 'Сохранить';
+    }, { onConflict: 'event_key,event_time,day_of_week' }).select().single();
 
     if (res.error){
       toast('Не удалось сохранить: ' + res.error.message, true);
+      return false;
+    }
+
+    toast('Сохранено: ' + value + ' · ' + time + ' · ' + dayShort(day));
+    return true;
+  }
+
+  /* ============================================================
+     КОПИРОВАНИЕ НА ВСЮ НЕДЕЛЮ
+     ============================================================ */
+
+  async function applyToAll(key, time, itemEl){
+    var tr = itemEl.querySelector('tr[data-time="' + time + '"]');
+    if (!tr) return;
+
+    var inputs = tr.querySelectorAll('.slot-input');
+    var firstVal = '';
+    for (var i = 0; i < inputs.length; i++){
+      if (inputs[i].value.trim()){ firstVal = inputs[i].value.trim(); break; }
+    }
+
+    if (!firstVal){
+      toast('Сначала впишите имя хотя бы в один день.', true);
       return;
     }
 
-    cache[id] = { player_name: name, note: '' };
-    li.classList.remove('dirty');
-    toast('Сохранено: ' + name + ' · ' + time);
+    for (var j = 0; j < inputs.length; j++){
+      inputs[j].value = firstVal;
+    }
+
+    var ok = await saveRowAllDays(key, time, firstVal);
+    if (ok){
+      DAYS.forEach(function(d){
+        cache[slotKey(key, time, d.n)] = firstVal;
+      });
+      for (var k = 0; k < inputs.length; k++){
+        inputs[k].classList.add('filled');
+      }
+      updateCount(key);
+      toast('Заполнено на всю неделю: ' + firstVal + ' · ' + time);
+    }
+  }
+
+  async function saveRowAllDays(key, time, value){
+    var sessionRes = await supabase.auth.getSession();
+    var user = sessionRes.data && sessionRes.data.session ? sessionRes.data.session.user : null;
+    var rows = DAYS.map(function(d){
+      return {
+        event_key: key,
+        event_time: time,
+        day_of_week: d.n,
+        player_name: value,
+        updated_at: new Date().toISOString(),
+        updated_by: user ? user.id : null
+      };
+    });
+    var res = await supabase.from('responsibles')
+      .upsert(rows, { onConflict: 'event_key,event_time,day_of_week' });
+    if (res.error){
+      toast('Ошибка при сохранении: ' + res.error.message, true);
+      return false;
+    }
+    return true;
   }
 
   /* ============================================================
      ВСПОМОГАТЕЛЬНОЕ
      ============================================================ */
 
-  function escapeHtml(s){
-    return String(s)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  function dayShort(n){
+    var d = DAYS.find(function(x){ return x.n === n; });
+    return d ? d.short : '';
   }
-  function escapeAttr(s){ return escapeHtml(s); }
 
   /* ============================================================
      СТАРТ
