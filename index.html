@@ -325,7 +325,13 @@
     letter-spacing:.03em;
     color:var(--text);
   }
-  .ev-name{ font-size:14px; color:var(--text); }
+  .ev-name{
+    font-size:14px;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    gap:4px;
+  }
   .ev-status{
     font-size:12px;
     color:var(--text-faint);
@@ -341,6 +347,22 @@
     border-left-color:var(--c);
   }
   .event.next .ev-status{ color:var(--c); font-weight:700; }
+
+  .ev-alarm{
+    appearance:none;
+    border:0;
+    background:transparent;
+    color:var(--text-faint);
+    cursor:pointer;
+    font-size:13px;
+    line-height:1;
+    padding:3px 5px;
+    border-radius:1px;
+    transition:color .15s, background .15s;
+    opacity:.5;
+  }
+  .ev-alarm:hover{ color:var(--gold-bright); background:color-mix(in srgb, var(--gold) 12%, transparent); opacity:1; }
+  .ev-alarm.active{ color:var(--gold-bright); opacity:1; }
 
   .empty{
     margin-top:8px;
@@ -517,6 +539,86 @@
   }
   .mark-item.today .mark-when{ color:var(--gold-bright); font-weight:600; }
 
+  /* ---------- alarm dialog ---------- */
+  .alarm-dialog{
+    border:1px solid var(--gold);
+    background:var(--bg-elev);
+    color:var(--text);
+    border-radius:2px;
+    padding:26px 28px 22px;
+    max-width:380px;
+    width:calc(100vw - 40px);
+    font-family:inherit;
+    text-align:center;
+  }
+  .alarm-dialog::backdrop{
+    background:rgba(0,0,0,.55);
+  }
+  .alarm-icon{
+    font-size:34px;
+    line-height:1;
+    margin-bottom:10px;
+  }
+  .alarm-title{
+    margin:0 0 6px;
+    font-size:19px;
+    font-weight:600;
+  }
+  .alarm-text{
+    margin:0 0 20px;
+    font-size:14.5px;
+    color:var(--text-dim);
+    line-height:1.45;
+  }
+  .alarm-actions{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    appearance:none;
+    border:1px solid var(--border);
+    background:var(--bg-soft);
+    color:var(--text);
+    font:inherit;
+    font-size:13.5px;
+    padding:8px 16px;
+    border-radius:2px;
+    cursor:pointer;
+    letter-spacing:.02em;
+    transition:background .15s, border-color .15s, color .15s;
+  }
+  .btn:hover{ border-color:var(--gold); color:var(--gold-bright); }
+  .btn-primary{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:#12100e;
+    font-weight:600;
+  }
+  .btn-primary:hover{ background:var(--gold-bright); border-color:var(--gold-bright); color:#12100e; }
+  .btn-ghost{ background:transparent; }
+
+  /* ---------- mini toast ---------- */
+  .mini-toast{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:var(--bg-elev);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:8px 16px;
+    border-radius:2px;
+    font-size:13px;
+    z-index:100;
+    opacity:0;
+    transition:opacity .2s;
+    pointer-events:none;
+    max-width:80vw;
+  }
+  .mini-toast.show{ opacity:1; }
+
   /* ---------- footer ---------- */
   .footer{
     margin-top:44px;
@@ -658,6 +760,18 @@
 
 </div>
 
+<dialog id="alarmDialog" class="alarm-dialog">
+  <div class="alarm-icon" aria-hidden="true">⏰</div>
+  <h2 class="alarm-title">Скоро событие</h2>
+  <p class="alarm-text" id="alarmText"></p>
+  <div class="alarm-actions">
+    <button class="btn btn-primary" id="alarmOk" type="button">Понятно</button>
+    <button class="btn btn-ghost" id="alarmSnooze" type="button">Отложить на 5 мин</button>
+  </div>
+</dialog>
+
+<div class="mini-toast" id="miniToast" role="status" aria-live="polite"></div>
+
 <script>
 (function(){
   'use strict';
@@ -683,12 +797,10 @@
 
   var MOUSE_ANCHOR_DAY = Math.floor(Date.UTC(2026, 11, 9) / 86400000);
 
-  // Памятные даты (повторяются каждый год). month — 1-12.
   var MARKS = [
     { month: 6, day: 20, name: 'Основание Храма Яо-ху' }
   ];
 
-  // Индекс по «M-D» → массив
   var marksByKey = {};
   MARKS.forEach(function(mk){
     var k = mk.month + '-' + mk.day;
@@ -761,13 +873,6 @@
     return s + ' с';
   }
 
-  function plural(n, one, few, many){
-    var n10 = n % 10, n100 = n % 100;
-    if (n10 === 1 && n100 !== 11) return one;
-    if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
-    return many;
-  }
-
   /* ============================================================
      СОСТОЯНИЕ
      ============================================================ */
@@ -784,6 +889,18 @@
     month: _initMsk.getUTCMonth()
   };
 
+  // Будильники: { ts: { enabled:true, fired:false, snoozeUntil:0 } }
+  var ALARM_STORAGE_KEY = 'yyh-alarms';
+  var alarms = {};
+  try {
+    var _raw = localStorage.getItem(ALARM_STORAGE_KEY);
+    if (_raw) alarms = JSON.parse(_raw) || {};
+  } catch(e){ alarms = {}; }
+
+  /* ============================================================
+     DOM
+     ============================================================ */
+
   var $ = function(s){ return document.querySelector(s); };
   var clockEl      = $('#clock');
   var nextCardEl   = $('#nextCard');
@@ -798,6 +915,11 @@
   var calMonthEl   = $('#calMonth');
   var calYearEl    = $('#calYear');
   var calGridEl    = $('#calGrid');
+  var alarmDialog  = $('#alarmDialog');
+  var alarmTextEl  = $('#alarmText');
+  var alarmOkBtn   = $('#alarmOk');
+  var alarmSnoozeBtn = $('#alarmSnooze');
+  var toastEl      = $('#miniToast');
 
   /* ============================================================
      ТЕМА
@@ -876,7 +998,207 @@
   function dateOnlyUTC(y, m, d){ return new Date(Date.UTC(y, m, d)); }
 
   /* ============================================================
-     РЕНДЕР СПИСКА МЕРОПРИЯТИЙ
+     TOAST
+     ============================================================ */
+
+  var toastTimer = null;
+  function toast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toastEl.classList.remove('show');
+    }, 2200);
+  }
+
+  /* ============================================================
+     БУДИЛЬНИКИ: СОСТОЯНИЕ
+     ============================================================ */
+
+  var currentAlarmTs = null;
+
+  function persistAlarms(){
+    try { localStorage.setItem(ALARM_STORAGE_KEY, JSON.stringify(alarms)); } catch(e){}
+  }
+
+  /* ============================================================
+     БУДИЛЬНИКИ: ЗВУК
+     ============================================================ */
+
+  var audioCtx = null;
+  function ensureAudio(){
+    if (!audioCtx){
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx){
+        try { audioCtx = new Ctx(); } catch(e){ audioCtx = null; }
+      }
+    }
+    if (audioCtx && audioCtx.state === 'suspended'){
+      audioCtx.resume().catch(function(){});
+    }
+    return audioCtx;
+  }
+
+  function playBeep(freq, when, dur){
+    var ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + when);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime + when);
+      gain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + when + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + when + dur);
+      osc.start(ctx.currentTime + when);
+      osc.stop(ctx.currentTime + when + dur + 0.02);
+    } catch(e){}
+  }
+
+  function playAlarmSound(){
+    playBeep(880, 0,    0.18);
+    playBeep(660, 0.24, 0.22);
+  }
+
+  /* ============================================================
+     БУДИЛЬНИКИ: ВКЛЮЧЕНИЕ / ВЫКЛЮЧЕНИЕ
+     ============================================================ */
+
+  function syncAlarmButtons(){
+    var btns = listEl.querySelectorAll('.ev-alarm');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      var ts = Number(b.dataset.ts);
+      var a = alarms[ts];
+      b.classList.toggle('active', !!(a && a.enabled));
+    }
+  }
+
+  function toggleAlarm(btn){
+    var ts = Number(btn.dataset.ts);
+    if (!ts) return;
+
+    // Жест пользователя — хороший момент инициализировать AudioContext
+    ensureAudio();
+
+    if (alarms[ts] && alarms[ts].enabled){
+      delete alarms[ts];
+      toast('Будильник выключен');
+    } else {
+      alarms[ts] = { enabled: true, fired: false, snoozeUntil: 0 };
+      var d = new Date(ts + MSK_OFFSET);
+      toast('Будильник на ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()));
+    }
+    persistAlarms();
+    syncAlarmButtons();
+  }
+
+  // Делегирование клика по колокольчикам (список перерисовывается)
+  listEl.addEventListener('click', function(e){
+    var t = e.target;
+    while (t && t !== listEl){
+      if (t.classList && t.classList.contains('ev-alarm')){
+        toggleAlarm(t);
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+
+  /* ============================================================
+     БУДИЛЬНИКИ: ПРОВЕРКА И ПОКАЗ
+     ============================================================ */
+
+  function showAlarm(ts){
+    var d = new Date(ts + MSK_OFFSET);
+    var occ = dayOccurrences(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+    var found = null;
+    for (var i = 0; i < occ.length; i++){
+      if (occ[i].ts === ts){ found = occ[i]; break; }
+    }
+    var name = found ? found.catName : 'Мероприятие';
+    var timeStr = pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
+
+    currentAlarmTs = ts;
+    alarmTextEl.textContent = name + ' · ' + timeStr + ' (МСК)';
+    alarmDialog.returnValue = '';
+    playAlarmSound();
+
+    if (typeof alarmDialog.showModal === 'function'){
+      alarmDialog.showModal();
+    } else {
+      // очень старые браузеры — не должны сюда попадать, но подстрахуемся
+      toast('Скоро: ' + name + ' в ' + timeStr);
+    }
+  }
+
+  function handleAlarmDone(ts, snooze){
+    var a = alarms[ts];
+    if (!a) return;
+    if (snooze){
+      a.fired = false;
+      a.snoozeUntil = Date.now() + 5 * 60 * 1000;
+    } else {
+      delete alarms[ts];
+    }
+    persistAlarms();
+    syncAlarmButtons();
+  }
+
+  function checkAlarms(now){
+    // Не показываем новый диалог поверх открытого
+    if (alarmDialog.open) return;
+
+    var dueTs = null;
+    Object.keys(alarms).forEach(function(k){
+      var ts = Number(k);
+      var a = alarms[k];
+      if (!a || !a.enabled) return;
+
+      var triggerAt = a.snoozeUntil || ts;
+      if (a.fired && !a.snoozeUntil) return;
+
+      if (now >= triggerAt){
+        // Слишком старый будильник (пропущен из-за перезагрузки вкладки) — убираем молча
+        if (!a.snoozeUntil && (now - triggerAt) > 5 * 60 * 1000){
+          delete alarms[k];
+          return;
+        }
+        if (dueTs === null || ts < dueTs) dueTs = ts;
+      }
+    });
+
+    if (dueTs !== null) showAlarm(dueTs);
+  }
+
+  // Диалог: OK / Snooze / Esc
+  alarmOkBtn.addEventListener('click', function(){
+    alarmDialog.returnValue = 'ok';
+    alarmDialog.close();
+  });
+  alarmSnoozeBtn.addEventListener('click', function(){
+    alarmDialog.returnValue = 'snooze';
+    alarmDialog.close();
+  });
+  alarmDialog.addEventListener('cancel', function(e){
+    // Esc
+    e.preventDefault();
+    alarmDialog.returnValue = 'ok';
+    alarmDialog.close();
+  });
+  alarmDialog.addEventListener('close', function(){
+    if (currentAlarmTs !== null){
+      var snooze = (alarmDialog.returnValue === 'snooze');
+      handleAlarmDone(currentAlarmTs, snooze);
+      currentAlarmTs = null;
+    }
+  });
+
+  /* ============================================================
+     РЕНДЕР СПИСКА
      ============================================================ */
 
   function render(){
@@ -917,9 +1239,15 @@
           li.className = 'event';
           li.dataset.cat = o.cat;
           li.dataset.ts = String(o.ts);
+
+          var timeStr = pad(o.H) + ':' + pad(o.M);
           li.innerHTML =
-            '<span class="ev-time">' + pad(o.H) + ':' + pad(o.M) + '</span>' +
-            '<span class="ev-name">' + o.catName + '</span>' +
+            '<span class="ev-time">' + timeStr + '</span>' +
+            '<span class="ev-name">' + o.catName +
+              '<button class="ev-alarm" type="button" data-ts="' + o.ts + '" ' +
+              'title="Будильник" ' +
+              'aria-label="Будильник на ' + o.catName + ' в ' + timeStr + '">⏰</button>' +
+            '</span>' +
             '<span class="ev-status"></span>';
           ul.appendChild(li);
         });
@@ -940,6 +1268,7 @@
       listEl.appendChild(frag);
     }
 
+    syncAlarmButtons();
     renderCalendar();
     renderMarks();
     update();
@@ -961,14 +1290,13 @@
     calMonthEl.textContent = MONTHS_RU[viewM];
     calYearEl.textContent = viewY;
 
-    var firstDow = new Date(Date.UTC(viewY, viewM, 1)).getUTCDay(); // 0=Sun..6=Sat
-    var offset = (firstDow + 6) % 7; // Mon = 0
+    var firstDow = new Date(Date.UTC(viewY, viewM, 1)).getUTCDay();
+    var offset = (firstDow + 6) % 7; // Пн = 0
     var daysInMonth = new Date(Date.UTC(viewY, viewM + 1, 0)).getUTCDate();
     var totalCells = Math.ceil((offset + daysInMonth) / 7) * 7;
 
     calGridEl.innerHTML = '';
 
-    // шапка дней недели
     WEEKDAYS_RU.forEach(function(wd){
       var el = document.createElement('div');
       el.className = 'cal-dow';
@@ -976,7 +1304,6 @@
       calGridEl.appendChild(el);
     });
 
-    // ячейки дней
     for (var i = 0; i < totalCells; i++){
       var cellOffset = i - offset;
       var cellDate = new Date(Date.UTC(viewY, viewM, 1 + cellOffset));
@@ -997,7 +1324,6 @@
         cell.setAttribute('aria-label', 'Сегодня, ' + cd);
       }
 
-      // памятные даты
       if (inViewMonth){
         var key = (cm + 1) + '-' + cd;
         var dayMarks = marksByKey[key];
@@ -1007,7 +1333,6 @@
         }
       }
 
-      // клик по «соседнему» месяцу — навигация
       if (!inViewMonth){
         (function(targetY, targetM){
           cell.addEventListener('click', function(){
@@ -1022,7 +1347,6 @@
     }
   }
 
-  // навигация по месяцам
   document.querySelectorAll('.cal-nav').forEach(function(btn){
     btn.addEventListener('click', function(){
       var dir = Number(btn.dataset.dir);
@@ -1152,6 +1476,8 @@
       countdownEl.textContent = '--:--:--';
       countdownEl.classList.remove('urgent');
     }
+
+    checkAlarms(now);
   }
 
   /* ============================================================
@@ -1163,6 +1489,20 @@
     var delay = 1000 - (Date.now() % 1000);
     setTimeout(tickLoop, delay);
   }
+
+  /* ============================================================
+     ЗВУК: РАЗБЛОКИРОВКА ПО ЖЕСТУ
+     ============================================================ */
+
+  var audioUnlocked = false;
+  function unlockAudioOnce(){
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    ensureAudio();
+  }
+  document.addEventListener('click', unlockAudioOnce, { once: true });
+  document.addEventListener('keydown', unlockAudioOnce, { once: true });
+  document.addEventListener('touchstart', unlockAudioOnce, { once: true });
 
   /* ============================================================
      СТАРТ
