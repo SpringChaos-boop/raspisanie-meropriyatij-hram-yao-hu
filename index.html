@@ -28,7 +28,6 @@
     --c-hunt:#d9b45e;
     --c-resource:#5cb08f;
     --c-mouse:#b487b8;
-    --c-mark:#c8a04a;
   }
   [data-theme="light"]{
     --bg:#f4ecdb;
@@ -45,7 +44,6 @@
     --c-hunt:#8a6410;
     --c-resource:#2f7a5e;
     --c-mouse:#7a4a7c;
-    --c-mark:#9c7318;
   }
 
   [data-cat="border"]  { --c: var(--c-border); }
@@ -67,9 +65,9 @@
   }
 
   .wrap{
-    max-width:880px;
+    max-width:1040px;
     margin:0 auto;
-    padding:36px 24px 72px;
+    padding:34px 24px 64px;
   }
 
   /* ---------- header ---------- */
@@ -82,14 +80,14 @@
   }
   .seal{
     flex:none;
-    width:60px; height:60px;
+    width:56px; height:56px;
     display:grid; place-items:center;
     background:var(--seal);
     color:#fbeed6;
     font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
-    font-size:34px;
+    font-size:32px;
     line-height:1;
-    border-radius:3px;
+    border-radius:2px;
     transform:rotate(-3deg);
     box-shadow:inset 0 0 0 2px rgba(255,240,214,.22);
     user-select:none;
@@ -97,21 +95,21 @@
   .titles{ display:flex; flex-direction:column; gap:2px; min-width:0; }
   .titles h1{
     margin:0;
-    font-size:25px;
+    font-size:24px;
     font-weight:700;
     letter-spacing:.01em;
     line-height:1.15;
   }
   .titles p{
     margin:0;
-    font-size:11.5px;
+    font-size:11px;
     letter-spacing:.22em;
     text-transform:uppercase;
     color:var(--text-faint);
   }
   .clock{ margin-left:auto; text-align:right; }
   .clock-time{
-    font-size:21px;
+    font-size:20px;
     font-weight:600;
     font-variant-numeric:tabular-nums;
     font-feature-settings:"tnum" 1;
@@ -128,9 +126,9 @@
 
   /* ---------- next card ---------- */
   .next-card{
-    margin-top:24px;
-    padding:18px 22px 20px;
-    border-radius:3px;
+    margin-top:22px;
+    padding:16px 22px 18px;
+    border-radius:2px;
     background:var(--bg-elev);
     border:1px solid var(--border);
   }
@@ -139,7 +137,7 @@
     letter-spacing:.22em;
     text-transform:uppercase;
     color:var(--text-faint);
-    margin-bottom:10px;
+    margin-bottom:8px;
   }
   .next-main{
     display:flex;
@@ -154,28 +152,28 @@
     min-width:0;
   }
   .dot{
-    width:9px; height:9px;
+    width:8px; height:8px;
     border-radius:50%;
     background:var(--c, var(--gold));
     flex:none;
     align-self:center;
   }
-  .next-name{ font-size:19px; font-weight:600; }
+  .next-name{ font-size:18px; font-weight:600; }
   .next-time{
-    font-size:19px;
+    font-size:18px;
     font-weight:600;
     font-variant-numeric:tabular-nums;
     color:var(--c, var(--gold));
   }
   .next-day{
-    font-size:11.5px;
+    font-size:11px;
     color:var(--text-faint);
     letter-spacing:.12em;
     text-transform:uppercase;
   }
   .next-countdown{
     margin-left:auto;
-    font-size:30px;
+    font-size:28px;
     font-weight:600;
     font-variant-numeric:tabular-nums;
     font-feature-settings:"tnum" 1;
@@ -188,12 +186,22 @@
   }
   @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.55} }
 
+  /* ---------- layout ---------- */
+  .layout{
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) 320px;
+    gap:32px;
+    align-items:start;
+    margin-top:28px;
+  }
+  .main-col{ min-width:0; }
+  .sidebar{ min-width:0; }
+
   /* ---------- controls ---------- */
   .controls{
     display:flex;
     align-items:center;
     gap:12px;
-    margin-top:28px;
   }
   .segmented{
     display:inline-flex;
@@ -201,7 +209,7 @@
     gap:2px;
     background:var(--bg-soft);
     border:1px solid var(--border);
-    border-radius:3px;
+    border-radius:2px;
   }
   .seg{
     appearance:none;
@@ -210,8 +218,8 @@
     color:var(--text-dim);
     font:inherit;
     font-size:13.5px;
-    padding:7px 18px;
-    border-radius:2px;
+    padding:6px 16px;
+    border-radius:1px;
     cursor:pointer;
     transition:background .15s, color .15s;
     letter-spacing:.02em;
@@ -223,13 +231,13 @@
   }
   .icon-btn{
     margin-left:auto;
-    width:38px; height:38px;
+    width:36px; height:36px;
     display:grid; place-items:center;
-    border-radius:3px;
+    border-radius:2px;
     border:1px solid var(--border);
     background:var(--bg-soft);
     color:var(--text-dim);
-    font-size:16px;
+    font-size:15px;
     line-height:1;
     cursor:pointer;
     transition:color .15s, border-color .15s;
@@ -240,15 +248,15 @@
   .filters{
     display:flex;
     flex-wrap:wrap;
-    gap:8px;
+    gap:6px;
     margin-top:14px;
   }
   .chip{
     display:inline-flex;
     align-items:center;
     gap:8px;
-    padding:6px 13px 6px 11px;
-    border-radius:3px;
+    padding:5px 12px 5px 10px;
+    border-radius:2px;
     border:1px solid var(--border);
     background:transparent;
     color:var(--text-faint);
@@ -259,7 +267,7 @@
     transition:color .15s, border-color .15s, background .15s;
     user-select:none;
   }
-  .chip .dot{ width:7px; height:7px; opacity:.45; transition:opacity .15s; }
+  .chip .dot{ width:6px; height:6px; opacity:.45; transition:opacity .15s; }
   .chip:hover{ color:var(--text-dim); border-color:color-mix(in srgb, var(--c) 55%, var(--border)); }
   .chip.active{
     color:var(--text);
@@ -269,14 +277,14 @@
   .chip.active .dot{ opacity:1; }
 
   /* ---------- list ---------- */
-  main{ margin-top:6px; }
-  .day{ margin-top:28px; }
+  .day{ margin-top:26px; }
+  .day:first-child{ margin-top:18px; }
   .day-title{
     display:flex;
     align-items:center;
     gap:12px;
-    margin:0 0 12px;
-    font-size:11.5px;
+    margin:0 0 10px;
+    font-size:11px;
     font-weight:600;
     letter-spacing:.2em;
     text-transform:uppercase;
@@ -296,30 +304,30 @@
     padding:0;
     display:flex;
     flex-direction:column;
-    gap:5px;
+    gap:4px;
   }
   .event{
     display:grid;
-    grid-template-columns:62px 1fr auto;
+    grid-template-columns:56px 1fr auto;
     align-items:center;
-    column-gap:14px;
-    padding:11px 16px;
-    border-radius:2px;
+    column-gap:12px;
+    padding:9px 14px;
+    border-radius:1px;
     background:var(--bg-elev);
     border:1px solid var(--border);
     border-left:3px solid var(--c, var(--border));
     transition:opacity .2s, background .15s, border-color .15s;
   }
   .ev-time{
-    font-size:14.5px;
+    font-size:14px;
     font-weight:600;
     font-variant-numeric:tabular-nums;
     letter-spacing:.03em;
     color:var(--text);
   }
-  .ev-name{ font-size:14.5px; color:var(--text); }
+  .ev-name{ font-size:14px; color:var(--text); }
   .ev-status{
-    font-size:12.5px;
+    font-size:12px;
     color:var(--text-faint);
     font-variant-numeric:tabular-nums;
     letter-spacing:.02em;
@@ -336,20 +344,133 @@
 
   .empty{
     margin-top:8px;
-    padding:26px;
+    padding:22px;
     text-align:center;
     color:var(--text-faint);
     border:1px dashed var(--border);
-    border-radius:3px;
-    font-size:14px;
+    border-radius:2px;
+    font-size:13px;
     letter-spacing:.04em;
   }
 
-  /* ---------- marks ---------- */
-  .marks{
-    margin-top:44px;
-    padding-top:22px;
+  /* ---------- calendar ---------- */
+  .calendar{
+    background:var(--bg-elev);
+    border:1px solid var(--border);
+    border-radius:2px;
+    padding:14px 14px 12px;
+  }
+  .cal-head{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:10px;
+  }
+  .cal-nav{
+    width:24px; height:24px;
+    display:grid; place-items:center;
+    border:1px solid var(--border);
+    background:transparent;
+    color:var(--text-dim);
+    border-radius:1px;
+    cursor:pointer;
+    font:inherit;
+    font-size:13px;
+    line-height:1;
+    padding:0;
+    transition:color .15s, border-color .15s;
+  }
+  .cal-nav:hover{ color:var(--gold-bright); border-color:var(--gold); }
+  .cal-title{
+    flex:1;
+    text-align:center;
+    font-size:13.5px;
+    font-weight:600;
+    letter-spacing:.04em;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .cal-title .cal-year{ color:var(--text-faint); font-weight:400; margin-left:4px; }
+
+  .cal-grid{
+    display:grid;
+    grid-template-columns:repeat(7, 1fr);
+    gap:2px;
+  }
+  .cal-dow{
+    font-size:10px;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    text-align:center;
+    padding:4px 0 6px;
+    letter-spacing:.08em;
+    font-weight:500;
+  }
+  .cal-day{
+    position:relative;
+    aspect-ratio:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12.5px;
+    font-variant-numeric:tabular-nums;
+    color:var(--text);
+    border:1px solid transparent;
+    border-radius:1px;
+    user-select:none;
+    transition:background .12s, border-color .15s;
+  }
+  .cal-day.other{
+    color:var(--text-faint);
+    opacity:.45;
+    cursor:pointer;
+  }
+  .cal-day.other:hover{ opacity:.75; background:var(--bg-soft); }
+  .cal-day.today{
+    border-color:var(--gold);
+    color:var(--gold-bright);
+    font-weight:600;
+  }
+  .cal-day.has-mark::after{
+    content:'';
+    position:absolute;
+    bottom:3px;
+    left:50%;
+    transform:translateX(-50%);
+    width:4px; height:4px;
+    border-radius:50%;
+    background:var(--gold);
+  }
+  .cal-legend{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin-top:10px;
+    padding-top:10px;
     border-top:1px solid var(--border);
+    font-size:11px;
+    color:var(--text-faint);
+    letter-spacing:.03em;
+  }
+  .cal-legend .lg-dot{
+    display:inline-block;
+    width:5px; height:5px;
+    border-radius:50%;
+    background:var(--gold);
+    margin-right:5px;
+    vertical-align:middle;
+  }
+
+  /* ---------- marks list ---------- */
+  .marks-block{ margin-top:18px; }
+  .sidebar-title{
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    margin:0 0 10px;
   }
   .marks-list{
     list-style:none;
@@ -357,50 +478,55 @@
     padding:0;
     display:flex;
     flex-direction:column;
-    gap:5px;
+    gap:4px;
   }
-  .mark{
+  .mark-item{
     display:grid;
-    grid-template-columns:78px 1fr auto;
+    grid-template-columns:48px 1fr;
     align-items:center;
-    column-gap:14px;
-    padding:11px 16px;
-    border-radius:2px;
+    column-gap:12px;
+    padding:8px 12px;
+    border-radius:1px;
     background:var(--bg-elev);
     border:1px solid var(--border);
-    border-left:3px solid var(--c-mark);
+    border-left:3px solid var(--gold);
+  }
+  .mark-item.today{
+    background:color-mix(in srgb, var(--gold) 10%, var(--bg-elev));
+    border-color:var(--gold);
   }
   .mark-date{
-    font-size:14.5px;
+    font-size:13px;
     font-weight:600;
     font-variant-numeric:tabular-nums;
-    letter-spacing:.03em;
     color:var(--gold-bright);
-  }
-  .mark-name{ font-size:14.5px; color:var(--text); }
-  .mark-when{
-    font-size:12.5px;
-    color:var(--text-faint);
     letter-spacing:.02em;
+  }
+  .mark-body{ min-width:0; }
+  .mark-name{
+    font-size:13.5px;
+    color:var(--text);
     white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
   }
-  .mark-today{
-    border-color:var(--gold);
-    border-left-color:var(--gold);
-    background:color-mix(in srgb, var(--gold) 9%, var(--bg-elev));
+  .mark-when{
+    font-size:11.5px;
+    color:var(--text-faint);
+    letter-spacing:.03em;
   }
-  .mark-today .mark-when{ color:var(--gold-bright); font-weight:600; }
+  .mark-item.today .mark-when{ color:var(--gold-bright); font-weight:600; }
 
   /* ---------- footer ---------- */
   .footer{
-    margin-top:48px;
-    padding-top:20px;
+    margin-top:44px;
+    padding-top:18px;
     border-top:1px solid var(--border);
     display:flex;
     align-items:center;
     justify-content:center;
     gap:14px;
-    font-size:11.5px;
+    font-size:11px;
     letter-spacing:.14em;
     text-transform:uppercase;
     color:var(--text-faint);
@@ -408,42 +534,48 @@
   .footer-orn{ color:var(--gold); opacity:.7; }
 
   /* ---------- mobile ---------- */
+  @media (max-width:860px){
+    .layout{
+      grid-template-columns:1fr;
+      gap:24px;
+      margin-top:22px;
+    }
+    .sidebar{ order:-1; }
+  }
+
   @media (max-width:620px){
-    .wrap{ padding:22px 14px 56px; }
+    .wrap{ padding:20px 14px 52px; }
     .header{ gap:12px; padding-bottom:16px; }
-    .seal{ width:46px; height:46px; font-size:26px; border-radius:2px; }
+    .seal{ width:44px; height:44px; font-size:25px; }
     .titles h1{ font-size:19px; }
-    .titles p{ font-size:10px; letter-spacing:.18em; }
-    .clock-time{ font-size:16px; }
+    .titles p{ font-size:9.5px; letter-spacing:.18em; }
+    .clock-time{ font-size:15px; }
     .clock-label{ font-size:9px; }
 
-    .next-card{ padding:14px 16px 16px; margin-top:20px; }
-    .next-main{ flex-direction:column; align-items:flex-start; gap:10px; }
-    .next-countdown{ margin-left:0; font-size:26px; }
-    .next-name{ font-size:17px; }
-    .next-time{ font-size:17px; }
+    .next-card{ padding:14px 16px 16px; margin-top:18px; }
+    .next-main{ flex-direction:column; align-items:flex-start; gap:8px; }
+    .next-countdown{ margin-left:0; font-size:24px; }
+    .next-name{ font-size:16px; }
+    .next-time{ font-size:16px; }
 
-    .controls{ margin-top:22px; }
-    .seg{ padding:7px 14px; font-size:13px; }
+    .seg{ padding:6px 13px; font-size:13px; }
 
-    .event,
-    .mark{
-      grid-template-columns:56px 1fr;
-      grid-template-areas:"left main" "left sub";
-      row-gap:2px;
+    .event{
+      grid-template-columns:48px 1fr;
+      grid-template-areas:"time name" "time status";
+      row-gap:1px;
       column-gap:10px;
-      padding:10px 12px;
+      padding:9px 12px;
     }
-    .event .ev-time,
-    .mark .mark-date{ grid-area:left; align-self:center; font-size:14px; }
-    .event .ev-name,
-    .mark .mark-name{ grid-area:main; font-size:14px; }
-    .event .ev-status,
-    .mark .mark-when{ grid-area:sub; font-size:12px; }
+    .event .ev-time{ grid-area:time; align-self:center; font-size:13.5px; }
+    .event .ev-name{ grid-area:name; font-size:13.5px; }
+    .event .ev-status{ grid-area:status; font-size:11.5px; }
 
     .day{ margin-top:22px; }
-    .marks{ margin-top:36px; }
-    .footer{ flex-direction:column; gap:8px; }
+    .footer{ flex-direction:column; gap:6px; }
+
+    .calendar{ padding:12px 12px 10px; }
+    .cal-day{ font-size:13px; }
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -479,22 +611,44 @@
     </div>
   </section>
 
-  <div class="controls">
-    <div class="segmented" role="tablist" aria-label="Период">
-      <button class="seg active" data-view="today" role="tab" aria-selected="true">Сегодня</button>
-      <button class="seg" data-view="week" role="tab" aria-selected="false">Вся неделя</button>
-    </div>
-    <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить тему">☀</button>
+  <div class="layout">
+
+    <main class="main-col">
+      <div class="controls">
+        <div class="segmented" role="tablist" aria-label="Период">
+          <button class="seg active" data-view="today" role="tab" aria-selected="true">Сегодня</button>
+          <button class="seg" data-view="week" role="tab" aria-selected="false">Вся неделя</button>
+        </div>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Сменить тему">☀</button>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="Фильтр по типу события"></div>
+
+      <div id="list"></div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="calendar">
+        <div class="cal-head">
+          <button class="cal-nav" data-dir="-1" type="button" aria-label="Предыдущий месяц">‹</button>
+          <div class="cal-title">
+            <span class="cal-month" id="calMonth"></span><span class="cal-year" id="calYear"></span>
+          </div>
+          <button class="cal-nav" data-dir="1" type="button" aria-label="Следующий месяц">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span><span class="lg-dot"></span>памятная дата</span>
+        </div>
+      </div>
+
+      <div class="marks-block">
+        <h3 class="sidebar-title">Скоро</h3>
+        <ul class="marks-list" id="marksList"></ul>
+      </div>
+    </aside>
+
   </div>
-
-  <div class="filters" id="filters" role="group" aria-label="Фильтр по типу события"></div>
-
-  <main id="list"></main>
-
-  <section class="marks" id="marksSection">
-    <h2 class="day-title">Памятные даты</h2>
-    <ul class="marks-list" id="marksList"></ul>
-  </section>
 
   <footer class="footer">
     <span>Время указано по МСК (UTC+3)</span>
@@ -512,9 +666,9 @@
      КОНСТАНТЫ
      ============================================================ */
 
-  var MSK_OFFSET = 3 * 3600 * 1000; // МСК = UTC+3
-  var SOON_MS    = 15 * 60 * 1000;  // «скоро» — 15 минут
-  var URGENT_MS  = 60 * 1000;       // пульс — последняя минута
+  var MSK_OFFSET = 3 * 3600 * 1000;
+  var SOON_MS    = 15 * 60 * 1000;
+  var URGENT_MS  = 60 * 1000;
 
   var CATS = [
     { key:'border',   name:'Пограничный патруль', short:'Патрули',
@@ -527,13 +681,24 @@
       times:[[18,30]], alt:true }
   ];
 
-  // Охота на мышей — через день. Якорь: 9 декабря 2026 (среда) — день охоты.
   var MOUSE_ANCHOR_DAY = Math.floor(Date.UTC(2026, 11, 9) / 86400000);
 
-  // Памятные даты (годовое повторение). month — 1-12.
+  // Памятные даты (повторяются каждый год). month — 1-12.
   var MARKS = [
     { month: 6, day: 20, name: 'Основание Храма Яо-ху' }
   ];
+
+  // Индекс по «M-D» → массив
+  var marksByKey = {};
+  MARKS.forEach(function(mk){
+    var k = mk.month + '-' + mk.day;
+    if (!marksByKey[k]) marksByKey[k] = [];
+    marksByKey[k].push(mk);
+  });
+
+  var MONTHS_RU = ['Январь','Февраль','Март','Апрель','Май','Июнь',
+                   'Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  var WEEKDAYS_RU = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 
   /* ============================================================
      ВРЕМЯ
@@ -607,11 +772,16 @@
      СОСТОЯНИЕ
      ============================================================ */
 
+  var _initMsk = mskNow();
   var state = {
     view: 'today',
     filters: new Set(CATS.map(function(c){ return c.key; })),
     dayKey: '',
     theme: 'dark'
+  };
+  var calState = {
+    year: _initMsk.getUTCFullYear(),
+    month: _initMsk.getUTCMonth()
   };
 
   var $ = function(s){ return document.querySelector(s); };
@@ -625,6 +795,9 @@
   var filtersEl    = $('#filters');
   var themeBtn     = $('#themeBtn');
   var marksListEl  = $('#marksList');
+  var calMonthEl   = $('#calMonth');
+  var calYearEl    = $('#calYear');
+  var calGridEl    = $('#calGrid');
 
   /* ============================================================
      ТЕМА
@@ -703,7 +876,7 @@
   function dateOnlyUTC(y, m, d){ return new Date(Date.UTC(y, m, d)); }
 
   /* ============================================================
-     РЕНДЕР СПИСКА
+     РЕНДЕР СПИСКА МЕРОПРИЯТИЙ
      ============================================================ */
 
   function render(){
@@ -767,37 +940,127 @@
       listEl.appendChild(frag);
     }
 
+    renderCalendar();
     renderMarks();
     update();
   }
 
   /* ============================================================
-     РЕНДЕР ПАМЯТНЫХ ДАТ
+     КАЛЕНДАРЬ
+     ============================================================ */
+
+  function renderCalendar(){
+    var msk = mskNow();
+    var todayY = msk.getUTCFullYear();
+    var todayM = msk.getUTCMonth();
+    var todayD = msk.getUTCDate();
+
+    var viewY = calState.year;
+    var viewM = calState.month;
+
+    calMonthEl.textContent = MONTHS_RU[viewM];
+    calYearEl.textContent = viewY;
+
+    var firstDow = new Date(Date.UTC(viewY, viewM, 1)).getUTCDay(); // 0=Sun..6=Sat
+    var offset = (firstDow + 6) % 7; // Mon = 0
+    var daysInMonth = new Date(Date.UTC(viewY, viewM + 1, 0)).getUTCDate();
+    var totalCells = Math.ceil((offset + daysInMonth) / 7) * 7;
+
+    calGridEl.innerHTML = '';
+
+    // шапка дней недели
+    WEEKDAYS_RU.forEach(function(wd){
+      var el = document.createElement('div');
+      el.className = 'cal-dow';
+      el.textContent = wd;
+      calGridEl.appendChild(el);
+    });
+
+    // ячейки дней
+    for (var i = 0; i < totalCells; i++){
+      var cellOffset = i - offset;
+      var cellDate = new Date(Date.UTC(viewY, viewM, 1 + cellOffset));
+      var cy = cellDate.getUTCFullYear();
+      var cm = cellDate.getUTCMonth();
+      var cd = cellDate.getUTCDate();
+      var inViewMonth = (cm === viewM);
+
+      var cell = document.createElement('div');
+      cell.className = 'cal-day';
+      cell.textContent = cd;
+      cell.setAttribute('role', 'gridcell');
+
+      if (!inViewMonth) cell.classList.add('other');
+
+      if (cy === todayY && cm === todayM && cd === todayD){
+        cell.classList.add('today');
+        cell.setAttribute('aria-label', 'Сегодня, ' + cd);
+      }
+
+      // памятные даты
+      if (inViewMonth){
+        var key = (cm + 1) + '-' + cd;
+        var dayMarks = marksByKey[key];
+        if (dayMarks && dayMarks.length){
+          cell.classList.add('has-mark');
+          cell.title = dayMarks.map(function(mk){ return mk.name; }).join(' · ');
+        }
+      }
+
+      // клик по «соседнему» месяцу — навигация
+      if (!inViewMonth){
+        (function(targetY, targetM){
+          cell.addEventListener('click', function(){
+            calState.year = targetY;
+            calState.month = targetM;
+            renderCalendar();
+          });
+        })(cy, cm);
+      }
+
+      calGridEl.appendChild(cell);
+    }
+  }
+
+  // навигация по месяцам
+  document.querySelectorAll('.cal-nav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var dir = Number(btn.dataset.dir);
+      var m = calState.month + dir;
+      var y = calState.year;
+      if (m < 0){ m = 11; y--; }
+      else if (m > 11){ m = 0; y++; }
+      if (y < 1970) y = 1970;
+      if (y > 2100) y = 2100;
+      calState.year = y;
+      calState.month = m;
+      renderCalendar();
+    });
+  });
+
+  /* ============================================================
+     ПАМЯТНЫЕ ДАТЫ (список «Скоро»)
      ============================================================ */
 
   function renderMarks(){
     if (!marksListEl) return;
     if (!MARKS || MARKS.length === 0){
-      var sec = document.getElementById('marksSection');
-      if (sec) sec.style.display = 'none';
+      var block = document.querySelector('.marks-block');
+      if (block) block.style.display = 'none';
       return;
     }
 
-    var now = Date.now();
-    var msk = new Date(now + MSK_OFFSET);
+    var msk = mskNow();
     var todayY = msk.getUTCFullYear();
-    var todayDN = dayNumOf(todayY, msk.getUTCMonth(), msk.getUTCDate());
+    var todayM = msk.getUTCMonth();
+    var todayD = msk.getUTCDate();
+    var todayDN = dayNumOf(todayY, todayM, todayD);
 
     var items = MARKS.map(function(mk){
       var y = todayY;
       var dn = dayNumOf(y, mk.month - 1, mk.day);
       if (dn < todayDN){ y++; dn = dayNumOf(y, mk.month - 1, mk.day); }
-      return {
-        mk: mk,
-        days: dn - todayDN,
-        isToday: dn === todayDN,
-        year: y
-      };
+      return { mk: mk, days: dn - todayDN, isToday: dn === todayDN };
     });
 
     items.sort(function(a, b){ return a.days - b.days; });
@@ -805,27 +1068,27 @@
     marksListEl.innerHTML = '';
     items.forEach(function(it){
       var li = document.createElement('li');
-      li.className = 'mark' + (it.isToday ? ' mark-today' : '');
+      li.className = 'mark-item' + (it.isToday ? ' today' : '');
 
-      var dateStr = pad(it.mk.day) + '.' + pad(it.mk.month);
       var whenStr;
       if (it.isToday) whenStr = 'сегодня';
       else if (it.days === 1) whenStr = 'завтра';
-      else if (it.days <= 6) whenStr = 'через ' + it.days + ' ' + plural(it.days, 'день', 'дня', 'дней');
       else {
-        // длинный срок — покажем «N дн.» компактно
-        var n = it.days;
-        var n10 = n % 10, n100 = n % 100;
-        var shortUnit = (n10 === 1 && n100 !== 11) ? 'день'
-                      : (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) ? 'дня'
-                      : 'дней';
-        whenStr = 'через ' + n + ' ' + shortUnit;
+        var n10 = it.days % 10, n100 = it.days % 100;
+        var unit = (n10 === 1 && n100 !== 11) ? 'день'
+                 : (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) ? 'дня'
+                 : 'дней';
+        whenStr = 'через ' + it.days + ' ' + unit;
       }
+
+      var dateStr = pad(it.mk.day) + '.' + pad(it.mk.month);
 
       li.innerHTML =
         '<span class="mark-date">' + dateStr + '</span>' +
-        '<span class="mark-name">' + it.mk.name + '</span>' +
-        '<span class="mark-when">' + whenStr + '</span>';
+        '<div class="mark-body">' +
+          '<div class="mark-name">' + it.mk.name + '</div>' +
+          '<div class="mark-when">' + whenStr + '</div>' +
+        '</div>';
       marksListEl.appendChild(li);
     });
   }
