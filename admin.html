@@ -885,11 +885,20 @@
     if (!value){
       // удалить
       var del = await supabase.from('responsibles').delete()
-        .eq('event_key', key).eq('event_time', time).eq('day_of_week', day);
+        .eq('event_key', key).eq('event_time', time).eq('day_of_week', day)
+        .select(); // <-- Добавлено: теперь мы запрашиваем удаленные строки обратно
+
       if (del.error){
         toast('Не удалось удалить: ' + del.error.message, true);
         return false;
       }
+
+      // Если удалено 0 строк, значит RLS заблокировал запрос
+      if (!del.data || del.data.length === 0) {
+        toast('Ошибка доступа: у вашего аккаунта нет прав на удаление. Проверьте RLS в Supabase.', true);
+        return false;
+      }
+
       toast('Очищено: ' + time + ' · ' + dayShort(day));
       return true;
     }
