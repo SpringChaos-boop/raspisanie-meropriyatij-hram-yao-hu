@@ -478,11 +478,11 @@
       <button class="btn" id="logoutBtn" type="button">Выйти</button>
     </div>
 
-    <div class="hint">
-      Впишите имя ответственного в нужную ячейку (время × день недели).
-      <kbd>Enter</kbd> — сохранить, <kbd>Esc</kbd> — отменить.
-      Пустое поле — нет ответственного.
-    </div>
+<div class="hint">
+  Впишите имя ответственного в нужную ячейку (время × день недели).
+  <kbd>Enter</kbd> — сохранить, <kbd>Esc</kbd> — отменить, <kbd>Del</kbd> — быстро очистить.
+  Пустое поле — нет ответственного.
+</div>
 
     <div id="categories"></div>
   </section>
@@ -783,14 +783,20 @@
           if (input.value) input.classList.add('filled');
 
           input.addEventListener('keydown', function(e){
-            if (e.key === 'Enter'){
-              e.preventDefault();
-              input.blur();
-            } else if (e.key === 'Escape'){
-              input.value = cache[slotKey(cat.key, time, day.n)] || '';
-              input.blur();
-            }
-          });
+  if (e.key === 'Enter'){
+    e.preventDefault();
+    input.blur();
+  } else if (e.key === 'Escape'){
+    input.value = cache[slotKey(cat.key, time, day.n)] || '';
+    input.blur();
+  } else if (e.key === 'Delete'){
+    // Быстрая очистка ячейки: стираем значение и сразу сохраняем
+    if (input.value === '') return;
+    e.preventDefault();
+    input.value = '';
+    input.blur(); // вызовет onBlur → saveSlot с пустым значением → удаление из БД
+  }
+});
           input.addEventListener('blur', function(){
             onBlur(input);
           });
